@@ -3,276 +3,297 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Global Cricket Manager</title>
 <style>
+:root {
+ --bg:#090f1b;--panel:#141f30;--panel2:#1c2a3e;
+ --gold:#e9bd65;--text:#f5f6fa;--muted:#95a2b6;
+ --border:#2b3a50;--green:#52d69b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
-header{background:#172b43;padding:22px 16px;text-align:center;border-bottom:2px solid #35c98a}
-h1{font-size:25px;margin:0;color:#35c98a}
-header p{color:#b9c8d8;margin-bottom:0}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:#1c2b40;padding:17px;border-radius:13px;margin:14px 0;border:1px solid #30445e}
-h2{font-size:18px;margin-top:0}
-button{background:#27b77c;color:#061b16;border:0;border-radius:8px;padding:13px;width:100%;font-weight:bold;font-size:15px;margin:6px 0}
-button.secondary{background:#30445e;color:white}
-input,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white;border:1px solid #456078;border-radius:7px}
-.small{color:#aabbd0;font-size:13px}
-.hidden{display:none}
-.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #30445e}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:17px;background:#101827;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
+main{max-width:760px;margin:auto;padding:17px 15px 100px}
+h1{font-size:25px;margin:12px 0 5px}
+h2{font-size:18px}
+p,.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:13px 0}
+.section{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:13px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;background:#0c1523;color:white;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:14px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option{background:#0c1523;border:1px solid var(--border);border-radius:9px;padding:11px;display:flex;align-items:center;gap:8px;font-size:13px}
+.option:has(input:checked){border-color:var(--gold);background:#30291d}
+button{cursor:pointer}
+.primary{width:100%;border:0;border-radius:9px;background:var(--gold);color:#171717;font-weight:bold;padding:15px;font-size:15px;margin-top:12px}
+.secondary{border:1px solid var(--border);background:var(--panel2);color:white;padding:11px;border-radius:8px}
+.page{display:none}.page.active{display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111b2b;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 2px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.bottom button{background:none;border:0;color:var(--muted);font-size:10px}
+.bottom button.active{color:var(--gold)}
+.bottom b{display:block;font-size:19px;margin-bottom:4px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel2);padding:13px;border-radius:10px}
+.stat strong{display:block;font-size:21px;margin-top:7px}
+.player{padding:12px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:13px}
+.notice{padding:12px;border-radius:8px;background:#18352d;color:var(--green);font-size:13px;margin:12px 0}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<h1>GLOBAL CRICKET MANAGER</h1>
-<p>Build your cricket legacy • Starting 2027</p>
+ <div>
+  <div class="logo">GLOBAL <span>CRICKET</span> MANAGER</div>
+  <div class="muted">BUILD YOUR CRICKET EMPIRE</div>
+ </div>
+ <strong style="color:var(--gold)">GCM</strong>
 </header>
+
 <main>
-<section id="home">
-<div class="card">
-<h2>🏏 Welcome, Manager!</h2>
-<p>Take control of world cricket. Build squads, manage leagues and create your legacy.</p>
-<button onclick="show('newCareer')">NEW CAREER</button>
-<button class="secondary" onclick="continueCareer()">CONTINUE CAREER</button>
-</div>
-<div class="card">
-<h2>Game Features</h2>
-<div class="stat"><span>Career Mode</span><span>Offline</span></div>
-<div class="stat"><span>AI Managers</span><span>Enabled</span></div>
-<div class="stat"><span>Starting Year</span><span>2027</span></div>
-<div class="stat"><span>Online Multiplayer</span><span>Not included</span></div>
-</div>
+<section id="welcome" class="page active">
+ <div class="card">
+  <div class="section">WELCOME TO GCM</div>
+  <h1>Your Cricket Empire Starts Here</h1>
+  <p>Manage clubs, leagues and international cricket. Build a legacy that lasts generations.</p>
+  <p>Starting season: <strong style="color:var(--gold)">2027</strong></p>
+  <button class="primary" onclick="show('setup')">CREATE NEW CAREER</button>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="loadCareer()">CONTINUE CAREER</button>
+  <p id="savedMessage"></p>
+ </div>
 </section>
 
-<section id="newCareer" class="hidden">
-<div class="card">
-<h2>New Career</h2>
-<label>Manager name</label>
-<input id="manager" placeholder="Enter manager name">
-<label>Career type</label>
-<select id="careerType">
-<option value="club">Franchise + International</option>
-<option value="franchise">Franchise Manager</option>
-<option value="international">International Manager</option>
-</select>
-<label>Choose international team</label>
-<select id="country">
-<option>India</option><option>Australia</option><option>England</option>
-<option>South Africa</option><option>New Zealand</option>
-<option>Pakistan</option><option>Sri Lanka</option>
-<option>Bangladesh</option><option>West Indies</option>
-<option>Afghanistan</option>
-</select>
-<p class="small">Your career begins in 2027. AI manages every team you don't control.</p>
-<button onclick="createCareer()">CREATE CAREER</button>
-<button class="secondary" onclick="show('home')">BACK</button>
-</div>
-</section>
+<section id="setup" class="page">
+ <h1>New Career Setup</h1>
+ <p>Configure your entire cricket universe in one screen.</p>
 
-<section id="dashboard" class="hidden">
-<div class="card">
-<h2 id="welcome"></h2>
-<p id="careerInfo" class="small"></p>
-<div class="stat"><span>Season</span><b id="year">2027</b></div>
-<div class="stat"><span>Management</span><b>AI + Human</b></div>
-</div>
-<div class="card">
-<h2>Career Management</h2>
-<button onclick="show('leagues')">🌍 LEAGUES & TEAMS</button>
-<button onclick="show('calendar')">📅 GLOBAL CALENDAR</button>
-<button onclick="show('ai')">🤖 AI MANAGER</button>
-<button onclick="show('players')">🏏 PLAYER DATABASE</button>
-<button onclick="show('settings')">⚙️ CAREER SETTINGS</button>
-</div>
-</section>
-
-<section id="leagues" class="hidden">
-<div class="card">
-<h2>Select Five Franchise Leagues</h2>
-<p class="small">Choose exactly five leagues for your career.</p>
-<div id="leagueOptions"></div>
-<p id="leagueCount">Selected: 0/5</p>
-<button onclick="saveLeagues()">SAVE LEAGUES</button>
-<button class="secondary" onclick="show('dashboard')">BACK</button>
-</div>
-</section>
-
-<section id="calendar" class="hidden">
-<div class="card">
-<h2>📅 2027 Calendar</h2>
-<div id="events"></div>
-<button class="secondary" onclick="show('dashboard')">BACK</button>
-</div>
-</section>
-
-<section id="ai" class="hidden">
-<div class="card">
-<h2>🤖 AI Manager Settings</h2>
-<label>Difficulty</label>
-<select id="difficulty">
-<option>Easy</option><option>Normal</option>
-<option selected>Realistic</option><option>Expert</option>
-</select>
-<label>AI management style</label>
-<select id="style">
-<option>Balanced</option><option>Aggressive</option>
-<option>Defensive</option><option>Youth Focus</option>
-</select>
-<button onclick="saveAI()">SAVE AI SETTINGS</button>
-<button class="secondary" onclick="show('dashboard')">BACK</button>
-</div>
-</section>
-
-<section id="players" class="hidden">
+ <form id="careerForm">
   <div class="card">
-    <h2>🏏 Player Database</h2>
-    <input id="playerSearch" placeholder="Search players..." oninput="renderPlayers()">
-    <div id="playerList">Loading players...</div>
-    <button class="secondary" onclick="show('dashboard')">BACK</button>
+   <div class="section">01 · MANAGER PROFILE</div>
+   <label>Manager Name</label>
+   <input id="manager" placeholder="Enter manager name" required maxlength="30">
+   <div class="grid">
+    <div><label>Nationality</label>
+     <select id="nationality">
+      <option>India</option><option>Australia</option><option>England</option>
+      <option>Pakistan</option><option>South Africa</option><option>New Zealand</option>
+      <option>Sri Lanka</option><option>Bangladesh</option><option>West Indies</option>
+      <option>Afghanistan</option><option>Other</option>
+     </select>
+    </div>
+    <div><label>Manager Age</label><input id="age" type="number" min="18" max="100" value="30"></div>
+   </div>
+   <label>Career Name</label>
+   <input id="careerName" placeholder="My Cricket Journey" maxlength="35">
   </div>
+
+  <div class="card">
+   <div class="section">02 · FRANCHISE MANAGEMENT</div>
+   <p>Select exactly five leagues. You will manage one team in each selected league.</p>
+   <div class="options" id="leagueOptions">
+    <label class="option"><input type="checkbox" value="IPL"> IPL</label>
+    <label class="option"><input type="checkbox" value="PSL"> PSL</label>
+    <label class="option"><input type="checkbox" value="BBL"> BBL</label>
+    <label class="option"><input type="checkbox" value="SA20"> SA20</label>
+    <label class="option"><input type="checkbox" value="ILT20"> ILT20</label>
+    <label class="option"><input type="checkbox" value="CPL"> CPL</label>
+    <label class="option"><input type="checkbox" value="BPL"> BPL</label>
+    <label class="option"><input type="checkbox" value="MLC"> MLC</label>
+    <label class="option"><input type="checkbox" value="The Hundred"> The Hundred</label>
+    <label class="option"><input type="checkbox" value="LPL"> LPL</label>
+    <label class="option"><input type="checkbox" value="NPL"> Nepal PL</label>
+    <label class="option"><input type="checkbox" value="WPL"> WPL</label>
+    <label class="option"><input type="checkbox" value="WBBL"> WBBL</label>
+    <label class="option"><input type="checkbox" value="Women's Hundred"> Women's Hundred</label>
+   </div>
+   <p id="leagueCount">Selected: 0 / 5</p>
+  </div>
+
+  <div class="card">
+   <div class="section">03 · INTERNATIONAL MANAGEMENT</div>
+   <label>Select your national team</label>
+   <select id="nationalTeam">
+    <option value="India">India</option><option>Australia</option>
+    <option>England</option><option>Pakistan</option>
+    <option>South Africa</option><option>New Zealand</option>
+    <option>Sri Lanka</option><option>Bangladesh</option>
+    <option>West Indies</option><option>Afghanistan</option>
+    <option>Ireland</option><option>Zimbabwe</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <div class="card">
+   <div class="section">04 · CRICKET UNIVERSE</div>
+   <label>Cricket Category</label>
+   <select id="category">
+    <option value="Both">Men and Women</option>
+    <option value="Men">Men's Cricket</option>
+    <option value="Women">Women's Cricket</option>
+   </select>
+   <label>AI Difficulty</label>
+   <select id="difficulty">
+    <option>Easy</option><option>Normal</option>
+    <option selected>Realistic</option><option>Expert</option>
+   </select>
+   <label>Starting Year</label>
+   <input value="2027" disabled>
+  </div>
+
+  <div class="card">
+   <div class="section">05 · MANAGEMENT ROLES</div>
+   <div class="options">
+    <label class="option"><input type="checkbox" checked disabled> Club Owner</label>
+    <label class="option"><input type="checkbox" checked disabled> Head Coach</label>
+    <label class="option"><input type="checkbox" checked disabled> Cricket Director</label>
+    <label class="option"><input type="checkbox" checked disabled> Team Manager</label>
+   </div>
+   <p>All four roles are enabled. You can delegate responsibilities to AI staff during your career.</p>
+   <label><input id="customization" type="checkbox" checked> Enable full customization</label>
+  </div>
+
+  <button type="submit" class="primary">START MY CAREER →</button>
+ </form>
+ <button class="secondary" style="width:100%" onclick="show('welcome')">Back</button>
 </section>
 
-<section id="settings" class="hidden">
-<div class="card">
-<h2>Career Settings</h2>
-<p>All progress is saved locally on this device.</p>
-<button onclick="deleteCareer()">DELETE CAREER</button>
-<button class="secondary" onclick="show('dashboard')">BACK</button>
-</div>
+<section id="dashboard" class="page">
+ <p class="muted" id="welcomeName">WELCOME, MANAGER</p>
+ <h1 id="dashCareer">Your Cricket Empire</h1>
+ <p id="dashDetails" class="muted"></p>
+ <div class="card">
+  <div class="section">CAREER OVERVIEW</div>
+  <div class="statgrid">
+   <div class="stat"><span class="muted">STARTING YEAR</span><strong>2027</strong></div>
+   <div class="stat"><span class="muted">LEAGUES</span><strong id="dashLeagues">5</strong></div>
+   <div class="stat"><span class="muted">INTERNATIONAL TEAM</span><strong id="dashTeam">India</strong></div>
+   <div class="stat"><span class="muted">AI DIFFICULTY</span><strong id="dashDifficulty">Realistic</strong></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="section">YOUR FRANCHISE LEAGUES</div>
+  <div id="dashLeagueList"></div>
+ </div>
+ <div class="card">
+  <div class="section">CAREER STATUS</div>
+  <div class="notice">Career created and saved on this device.</div>
+  <p>Your cricket universe is ready for the next development stage.</p>
+  <button class="secondary" onclick="show('squad')">Open Squad Centre</button>
+ </div>
+</section>
+
+<section id="squad" class="page">
+ <h1>Squad Centre</h1>
+ <p class="muted">Your player management area.</p>
+ <div class="card">
+  <div class="section">PLAYER DATABASE</div>
+  <p>Real and fictional players, dynamic OVR, player development, contracts and statistics will be connected here.</p>
+  <div class="notice">Squad engine: awaiting development.</div>
+ </div>
+</section>
+
+<section id="matches" class="page">
+ <h1>Match Centre</h1>
+ <div class="card">
+  <div class="section">MATCH ENGINE</div>
+  <p>Fixtures, results, scorecards, commentary and 2D match simulation will be added here.</p>
+ </div>
+</section>
+
+<section id="more" class="page">
+ <h1>Management Centre</h1>
+ <div class="card">
+  <div class="player">Auctions <span>Coming next</span></div>
+  <div class="player">Training <span>Coming next</span></div>
+  <div class="player">Scouting <span>Coming next</span></div>
+  <div class="player">Youth Academy <span>Coming next</span></div>
+  <div class="player">Transfers <span>Coming next</span></div>
+  <div class="player">Finances <span>Coming next</span></div>
+  <div class="player">Statistics <span>Coming next</span></div>
+  <div class="player">Settings <span>Coming next</span></div>
+ </div>
+ <button class="secondary" onclick="show('setup')">Create another career setup</button>
 </section>
 </main>
 
+<nav class="bottom" id="navigation" style="display:none">
+ <button class="active" onclick="nav('dashboard',this)"><b>⌂</b>Home</button>
+ <button onclick="nav('squad',this)"><b>♟</b>Squad</button>
+ <button onclick="nav('matches',this)"><b>🏏</b>Matches</button>
+ <button onclick="nav('more',this)"><b>☰</b>More</button>
+</nav>
+
 <script>
-const leagues=["IPL","BBL","PSL","CPL","SA20","ILT20","BPL","MLC","The Hundred","LPL","WPL"];
-let career=JSON.parse(localStorage.getItem("gcm_career")||"null");
-let selected=[];
-
+const pages=['welcome','setup','dashboard','squad','matches','more'];
 function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-if(id==="leagues")renderLeagues();
-if(id==="calendar")renderCalendar();
-if(id==="players")loadPlayerDatabase();
+ pages.forEach(p=>document.getElementById(p).classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('navigation').style.display=
+ ['dashboard','squad','matches','more'].includes(id)?'flex':'none';
+ window.scrollTo(0,0);
 }
-function createCareer(){
-let name=document.getElementById("manager").value.trim();
-if(!name){alert("Enter your manager name");return;}
-career={name:name,type:document.getElementById("careerType").value,country:document.getElementById("country").value,year:2027,leagues:[],difficulty:"Realistic",style:"Balanced"};
-localStorage.setItem("gcm_career",JSON.stringify(career));
-loadDashboard();
+function nav(id,button){
+ show(id);
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
-function continueCareer(){
-career=JSON.parse(localStorage.getItem("gcm_career")||"null");
-let playerDatabase = [];
-
-function loadPlayerDatabase() {
-  const box = document.getElementById("playerList");
-  box.textContent = "Loading players...";
-
-  fetch("data/players.json")
-    .then(response => {
-      if (!response.ok) throw new Error("Database not found");
-      return response.json();
-    })
-    .then(data => {
-      playerDatabase = data.players || [];
-      renderPlayers();
-    })
-    .catch(error => {
-      box.textContent = "Could not load player database. Check file location.";
-    });
+const checks=[...document.querySelectorAll('#leagueOptions input')];
+function updateCount(){
+ const n=checks.filter(c=>c.checked).length;
+ document.getElementById('leagueCount').textContent='Selected: '+n+' / 5';
+ checks.forEach(c=>c.disabled=!c.checked && n>=5);
 }
-
-function renderPlayers() {
-  const search = document.getElementById("playerSearch").value.toLowerCase();
-
-  const filtered = playerDatabase.filter(player =>
-    player.name.toLowerCase().includes(search) ||
-    player.country.toLowerCase().includes(search)
-  );
-
-  const box = document.getElementById("playerList");
-  box.innerHTML = "";
-
-  if (filtered.length === 0) {
-    box.textContent = "No players found.";
-    return;
-  }
-
-  filtered.forEach(player => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    card.innerHTML = `
-      <h3>${player.name} — ${player.ovr} OVR</h3>
-      <p>${player.country} • ${player.role}</p>
-      <p>Age: ${player.age} | Potential: ${player.potential}</p>
-      <p>Batting: ${player.batting_rating} | Bowling: ${player.bowling_rating}</p>
-      <p>Fielding: ${player.fielding_rating} | Fitness: ${player.fitness}</p>
-    `;
-
-    box.appendChild(card);
-  });
-}
-if(!career){alert("No saved career found. Create a new career first.");return;}
-loadDashboard();
-}
-function loadDashboard(){
-document.getElementById("welcome").textContent="Welcome, "+career.name;
-document.getElementById("careerInfo").textContent=career.country+" • "+career.type;
-document.getElementById("year").textContent=career.year;
-show("dashboard");
-}
-function renderLeagues(){
-let box=document.getElementById("leagueOptions");
-box.innerHTML="";
-selected=career.leagues||[];
-leagues.forEach(l=>{
-let label=document.createElement("label");
-label.style.display="block";
-let cb=document.createElement("input");
-cb.type="checkbox";cb.value=l;cb.checked=selected.includes(l);
-cb.style.width="auto";
-cb.onchange=()=>{
-if(cb.checked&&selected.length>=5){cb.checked=false;alert("Choose only five leagues.");return;}
-selected=cb.checked?[...selected,l]:selected.filter(x=>x!==l);
-document.getElementById("leagueCount").textContent="Selected: "+selected.length+"/5";
-};
-label.append(cb,document.createTextNode(" "+l));
-box.append(label);
+checks.forEach(c=>c.addEventListener('change',updateCount));
+document.getElementById('careerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const leagues=checks.filter(c=>c.checked).map(c=>c.value);
+ if(leagues.length!==5){alert('Please select exactly five franchise leagues.');return;}
+ const career={
+  manager:document.getElementById('manager').value.trim(),
+  nationality:document.getElementById('nationality').value,
+  age:Number(document.getElementById('age').value),
+  careerName:document.getElementById('careerName').value.trim()||'My Cricket Journey',
+  leagues,
+  nationalTeam:document.getElementById('nationalTeam').value,
+  category:document.getElementById('category').value,
+  difficulty:document.getElementById('difficulty').value,
+  year:2027,
+  customization:document.getElementById('customization').checked,
+  createdAt:new Date().toISOString()
+ };
+ if(!career.manager){alert('Enter your manager name.');return;}
+ if(career.age<18||career.age>100){alert('Enter a valid manager age.');return;}
+ try{
+  localStorage.setItem('gcm_career',JSON.stringify(career));
+  renderCareer(career);
+  show('dashboard');
+ }catch(err){alert('Could not save career on this browser.');}
 });
-document.getElementById("leagueCount").textContent="Selected: "+selected.length+"/5";
+function renderCareer(c){
+ document.getElementById('welcomeName').textContent='WELCOME, '+c.manager.toUpperCase();
+ document.getElementById('dashCareer').textContent=c.careerName;
+ document.getElementById('dashDetails').textContent=
+ c.nationality+' · '+c.category+' · Season '+c.year;
+ document.getElementById('dashLeagues').textContent=c.leagues.length;
+ document.getElementById('dashTeam').textContent=c.nationalTeam;
+ document.getElementById('dashDifficulty').textContent=c.difficulty;
+ document.getElementById('dashLeagueList').innerHTML=
+ c.leagues.map(l=>'<div class="player"><strong>'+escapeHTML(l)+'</strong><span class="muted">Selected league</span></div>').join('');
 }
-function saveLeagues(){
-if(selected.length!==5){alert("Select exactly five leagues.");return;}
-career.leagues=selected;
-localStorage.setItem("gcm_career",JSON.stringify(career));
-alert("Leagues saved!");
-show("dashboard");
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-function renderCalendar(){
-let items=[
-["January","Auction preparation"],
-["February","Domestic cricket season"],
-["March","Franchise league season"],
-["June","International cricket window"],
-["October","Transfer deadline"]
-];
-document.getElementById("events").innerHTML=items.map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+function loadCareer(){
+ try{
+  const c=JSON.parse(localStorage.getItem('gcm_career'));
+  if(!c){document.getElementById('savedMessage').textContent='No saved career found yet.';return;}
+  renderCareer(c);show('dashboard');
+ }catch(e){alert('Saved career could not be loaded.');}
 }
-function saveAI(){
-career.difficulty=document.getElementById("difficulty").value;
-career.style=document.getElementById("style").value;
-localStorage.setItem("gcm_career",JSON.stringify(career));
-alert("AI settings saved.");
-}
-function deleteCareer(){
-if(confirm("Delete your saved career permanently?")){
-localStorage.removeItem("gcm_career");
-career=null;show("home");
-}
-}
-if(career)loadDashboard();
+updateCount();
 </script>
 </body>
 </html>
