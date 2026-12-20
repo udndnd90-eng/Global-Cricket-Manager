@@ -1,5 +1,4 @@
 
-
 name: Build Global Cricket Manager APK
 
 on:
@@ -38,9 +37,9 @@ jobs:
           echo "Gradle project detection:"
           gradle -p GlobalCricketManager projects --no-daemon
 
-- name: Build APK
-  working-directory: GlobalCricketManager
-  run: gradle :app:assembleDebug --no-daemon
+      - name: Build APK
+        working-directory: GlobalCricketManager
+        run: gradle :app:assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
