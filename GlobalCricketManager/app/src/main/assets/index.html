@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Cricket Manager</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{background:#172b43;padding:22px 16px;text-align:center;border-bottom:2px solid #35c98a}
+h1{font-size:25px;margin:0;color:#35c98a}
+header p{color:#b9c8d8;margin-bottom:0}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:#1c2b40;padding:17px;border-radius:13px;margin:14px 0;border:1px solid #30445e}
+h2{font-size:18px;margin-top:0}
+button{background:#27b77c;color:#061b16;border:0;border-radius:8px;padding:13px;width:100%;font-weight:bold;font-size:15px;margin:6px 0}
+button.secondary{background:#30445e;color:white}
+input,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white;border:1px solid #456078;border-radius:7px}
+.small{color:#aabbd0;font-size:13px}
+.hidden{display:none}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #30445e}
+</style>
+</head>
+<body>
+<header>
+<h1>GLOBAL CRICKET MANAGER</h1>
+<p>Build your cricket legacy • Starting 2027</p>
+</header>
+<main>
+<section id="home">
+<div class="card">
+<h2>🏏 Welcome, Manager!</h2>
+<p>Take control of world cricket. Build squads, manage leagues and create your legacy.</p>
+<button onclick="show('newCareer')">NEW CAREER</button>
+<button class="secondary" onclick="continueCareer()">CONTINUE CAREER</button>
+</div>
+<div class="card">
+<h2>Game Features</h2>
+<div class="stat"><span>Career Mode</span><span>Offline</span></div>
+<div class="stat"><span>AI Managers</span><span>Enabled</span></div>
+<div class="stat"><span>Starting Year</span><span>2027</span></div>
+<div class="stat"><span>Online Multiplayer</span><span>Not included</span></div>
+</div>
+</section>
+
+<section id="newCareer" class="hidden">
+<div class="card">
+<h2>New Career</h2>
+<label>Manager name</label>
+<input id="manager" placeholder="Enter manager name">
+<label>Career type</label>
+<select id="careerType">
+<option value="club">Franchise + International</option>
+<option value="franchise">Franchise Manager</option>
+<option value="international">International Manager</option>
+</select>
+<label>Choose international team</label>
+<select id="country">
+<option>India</option><option>Australia</option><option>England</option>
+<option>South Africa</option><option>New Zealand</option>
+<option>Pakistan</option><option>Sri Lanka</option>
+<option>Bangladesh</option><option>West Indies</option>
+<option>Afghanistan</option>
+</select>
+<p class="small">Your career begins in 2027. AI manages every team you don't control.</p>
+<button onclick="createCareer()">CREATE CAREER</button>
+<button class="secondary" onclick="show('home')">BACK</button>
+</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome"></h2>
+<p id="careerInfo" class="small"></p>
+<div class="stat"><span>Season</span><b id="year">2027</b></div>
+<div class="stat"><span>Management</span><b>AI + Human</b></div>
+</div>
+<div class="card">
+<h2>Career Management</h2>
+<button onclick="show('leagues')">🌍 LEAGUES & TEAMS</button>
+<button onclick="show('calendar')">📅 GLOBAL CALENDAR</button>
+<button onclick="show('ai')">🤖 AI MANAGER</button>
+<button onclick="show('players')">🏏 PLAYER DATABASE</button>
+<button onclick="show('settings')">⚙️ CAREER SETTINGS</button>
+</div>
+</section>
+
+<section id="leagues" class="hidden">
+<div class="card">
+<h2>Select Five Franchise Leagues</h2>
+<p class="small">Choose exactly five leagues for your career.</p>
+<div id="leagueOptions"></div>
+<p id="leagueCount">Selected: 0/5</p>
+<button onclick="saveLeagues()">SAVE LEAGUES</button>
+<button class="secondary" onclick="show('dashboard')">BACK</button>
+</div>
+</section>
+
+<section id="calendar" class="hidden">
+<div class="card">
+<h2>📅 2027 Calendar</h2>
+<div id="events"></div>
+<button class="secondary" onclick="show('dashboard')">BACK</button>
+</div>
+</section>
+
+<section id="ai" class="hidden">
+<div class="card">
+<h2>🤖 AI Manager Settings</h2>
+<label>Difficulty</label>
+<select id="difficulty">
+<option>Easy</option><option>Normal</option>
+<option selected>Realistic</option><option>Expert</option>
+</select>
+<label>AI management style</label>
+<select id="style">
+<option>Balanced</option><option>Aggressive</option>
+<option>Defensive</option><option>Youth Focus</option>
+</select>
+<button onclick="saveAI()">SAVE AI SETTINGS</button>
+<button class="secondary" onclick="show('dashboard')">BACK</button>
+</div>
+</section>
+
+<section id="players" class="hidden">
+<div class="card">
+<h2>🏏 Player Database</h2>
+<p>Player database module will be added in the next development step.</p>
+<button class="secondary" onclick="show('dashboard')">BACK</button>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h2>Career Settings</h2>
+<p>All progress is saved locally on this device.</p>
+<button onclick="deleteCareer()">DELETE CAREER</button>
+<button class="secondary" onclick="show('dashboard')">BACK</button>
+</div>
+</section>
+</main>
+
+<script>
+const leagues=["IPL","BBL","PSL","CPL","SA20","ILT20","BPL","MLC","The Hundred","LPL","WPL"];
+let career=JSON.parse(localStorage.getItem("gcm_career")||"null");
+let selected=[];
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="leagues")renderLeagues();
+if(id==="calendar")renderCalendar();
+}
+function createCareer(){
+let name=document.getElementById("manager").value.trim();
+if(!name){alert("Enter your manager name");return;}
+career={name:name,type:document.getElementById("careerType").value,country:document.getElementById("country").value,year:2027,leagues:[],difficulty:"Realistic",style:"Balanced"};
+localStorage.setItem("gcm_career",JSON.stringify(career));
+loadDashboard();
+}
+function continueCareer(){
+career=JSON.parse(localStorage.getItem("gcm_career")||"null");
+if(!career){alert("No saved career found. Create a new career first.");return;}
+loadDashboard();
+}
+function loadDashboard(){
+document.getElementById("welcome").textContent="Welcome, "+career.name;
+document.getElementById("careerInfo").textContent=career.country+" • "+career.type;
+document.getElementById("year").textContent=career.year;
+show("dashboard");
+}
+function renderLeagues(){
+let box=document.getElementById("leagueOptions");
+box.innerHTML="";
+selected=career.leagues||[];
+leagues.forEach(l=>{
+let label=document.createElement("label");
+label.style.display="block";
+let cb=document.createElement("input");
+cb.type="checkbox";cb.value=l;cb.checked=selected.includes(l);
+cb.style.width="auto";
+cb.onchange=()=>{
+if(cb.checked&&selected.length>=5){cb.checked=false;alert("Choose only five leagues.");return;}
+selected=cb.checked?[...selected,l]:selected.filter(x=>x!==l);
+document.getElementById("leagueCount").textContent="Selected: "+selected.length+"/5";
+};
+label.append(cb,document.createTextNode(" "+l));
+box.append(label);
+});
+document.getElementById("leagueCount").textContent="Selected: "+selected.length+"/5";
+}
+function saveLeagues(){
+if(selected.length!==5){alert("Select exactly five leagues.");return;}
+career.leagues=selected;
+localStorage.setItem("gcm_career",JSON.stringify(career));
+alert("Leagues saved!");
+show("dashboard");
+}
+function renderCalendar(){
+let items=[
+["January","Auction preparation"],
+["February","Domestic cricket season"],
+["March","Franchise league season"],
+["June","International cricket window"],
+["October","Transfer deadline"]
+];
+document.getElementById("events").innerHTML=items.map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+}
+function saveAI(){
+career.difficulty=document.getElementById("difficulty").value;
+career.style=document.getElementById("style").value;
+localStorage.setItem("gcm_career",JSON.stringify(career));
+alert("AI settings saved.");
+}
+function deleteCareer(){
+if(confirm("Delete your saved career permanently?")){
+localStorage.removeItem("gcm_career");
+career=null;show("home");
+}
+}
+if(career)loadDashboard();
+</script>
+</body>
+</html>
