@@ -163,6 +163,57 @@ loadDashboard();
 }
 function continueCareer(){
 career=JSON.parse(localStorage.getItem("gcm_career")||"null");
+let playerDatabase = [];
+
+function loadPlayerDatabase() {
+  const box = document.getElementById("playerList");
+  box.textContent = "Loading players...";
+
+  fetch("data/players.json")
+    .then(response => {
+      if (!response.ok) throw new Error("Database not found");
+      return response.json();
+    })
+    .then(data => {
+      playerDatabase = data.players || [];
+      renderPlayers();
+    })
+    .catch(error => {
+      box.textContent = "Could not load player database. Check file location.";
+    });
+}
+
+function renderPlayers() {
+  const search = document.getElementById("playerSearch").value.toLowerCase();
+
+  const filtered = playerDatabase.filter(player =>
+    player.name.toLowerCase().includes(search) ||
+    player.country.toLowerCase().includes(search)
+  );
+
+  const box = document.getElementById("playerList");
+  box.innerHTML = "";
+
+  if (filtered.length === 0) {
+    box.textContent = "No players found.";
+    return;
+  }
+
+  filtered.forEach(player => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${player.name} — ${player.ovr} OVR</h3>
+      <p>${player.country} • ${player.role}</p>
+      <p>Age: ${player.age} | Potential: ${player.potential}</p>
+      <p>Batting: ${player.batting_rating} | Bowling: ${player.bowling_rating}</p>
+      <p>Fielding: ${player.fielding_rating} | Fitness: ${player.fitness}</p>
+    `;
+
+    box.appendChild(card);
+  });
+}
 if(!career){alert("No saved career found. Create a new career first.");return;}
 loadDashboard();
 }
