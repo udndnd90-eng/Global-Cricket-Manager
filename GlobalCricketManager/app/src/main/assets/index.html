@@ -124,11 +124,12 @@ input,select{width:100%;padding:12px;margin:7px 0;background:#101827;color:white
 </section>
 
 <section id="players" class="hidden">
-<div class="card">
-<h2>🏏 Player Database</h2>
-<p>Player database module will be added in the next development step.</p>
-<button class="secondary" onclick="show('dashboard')">BACK</button>
-</div>
+  <div class="card">
+    <h2>🏏 Player Database</h2>
+    <input id="playerSearch" placeholder="Search players..." oninput="renderPlayers()">
+    <div id="playerList">Loading players...</div>
+    <button class="secondary" onclick="show('dashboard')">BACK</button>
+  </div>
 </section>
 
 <section id="settings" class="hidden">
