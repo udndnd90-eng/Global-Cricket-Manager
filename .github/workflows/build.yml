@@ -1,19 +1,21 @@
 
-
 name: Build Global Cricket Manager APK
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Download project files
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,22 +26,45 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Install Android SDK packages
+      - name: Locate Android SDK
+        shell: bash
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "Android SDK location: $SDK_ROOT"
+          ls -la "$SDK_ROOT"
 
-      - name: Extract project
-        run: unzip -o Global_Cricket_Manager_Android_Starter.zip
+      - name: Install required Android SDK packages
+        shell: bash
+        run: |
+          SDK_ROOT="$ANDROID_HOME"
 
-      - name: Build APK
+          if [ ! -d "$SDK_ROOT/platforms/android-35" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then
+            SDKMANAGER=$(find "$SDK_ROOT" /opt -type f -name sdkmanager 2>/dev/null | head -n 1)
+
+            if [ -z "$SDKMANAGER" ]; then
+              echo "ERROR: Android SDK manager not found."
+              exit 1
+            fi
+
+            yes | "$SDKMANAGER" --licenses || true
+            "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          fi
+
+      - name: Extract game project
+        run: |
+          test -f Global_Cricket_Manager_Android_Starter.zip
+          unzip -o Global_Cricket_Manager_Android_Starter.zip
+
+      - name: Build Android APK
         run: |
           cd GlobalCricketManager
-          gradle assembleDebug
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Global-Cricket-Manager-APK
           path: GlobalCricketManager/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
