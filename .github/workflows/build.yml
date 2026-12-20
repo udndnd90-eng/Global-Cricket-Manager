@@ -52,10 +52,7 @@ jobs:
             "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
           fi
 
-      - name: Extract game project
-        run: |
-          test -f Global_Cricket_Manager_Android_Starter.zip
-          unzip -o Global_Cricket_Manager_Android_Starter.zip
+    
 
       - name: Build Android APK
         run: |
